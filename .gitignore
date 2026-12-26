@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+prod-secrets.txt
+.dev.vars*
+*.p8
+*.p12
+*.mobileprovision
+xcuserdata/
+*.xcuserstate
+build/
+DerivedData/
+.DS_Store

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 760" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <defs>
+    <clipPath id="sq"><rect width="220" height="220" rx="50"/></clipPath>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16213A"/><stop offset="1" stop-color="#0A0F1C"/></linearGradient>
+    <linearGradient id="beamR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFC861" stop-opacity="0.95"/><stop offset="1" stop-color="#FFC861" stop-opacity="0"/></linearGradient>
+    <linearGradient id="beamInk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9A93A" stop-opacity="0.9"/><stop offset="1" stop-color="#E9A93A" stop-opacity="0"/></linearGradient>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2B4F"/><stop offset="0.66" stop-color="#40598A"/><stop offset="0.66" stop-color="#0E1A30"/><stop offset="1" stop-color="#0A1222"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFD27A" stop-opacity="0.9"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1500" height="760" fill="#F2F1ED"/>
+  <text x="750" y="58" text-anchor="middle" font-size="30" font-weight="700" fill="#14161C">Fyrvakt icon options, round 2</text>
+
+  <!-- K: Paper tower with beam (F+A) -->
+  <g transform="translate(55,100)"><g clip-path="url(#sq)">
+    <rect width="220" height="220" fill="#F5F1E6"/>
+    <path d="M100 74 L220 40 L220 108 Z" fill="url(#beamInk)"/>
+    <path d="M90 78 H114 L122 172 H82 Z" fill="#1E1D1A"/>
+    <rect x="92" y="60" width="20" height="16" rx="3" fill="#E9A93A"/>
+    <rect x="56" y="172" width="96" height="8" rx="4" fill="#1E1D1A"/>
+  </g><text x="110" y="262" text-anchor="middle" font-size="22" font-weight="700">K</text><text x="110" y="288" text-anchor="middle" font-size="15" fill="#666">Paper beam</text></g>
+
+  <!-- L: Eye that shines (J+A) -->
+  <g transform="translate(335,100)"><g clip-path="url(#sq)">
+    <rect width="220" height="220" fill="url(#night)"/>
+    <path d="M110 110 L230 70 L230 150 Z" fill="url(#beamR)" opacity="0.7"/>
+    <path d="M24 110 Q90 52 156 110 Q90 168 24 110 Z" fill="none" stroke="#F4F2EC" stroke-width="9"/>
+    <circle cx="90" cy="110" r="22" fill="#FFC861"/>
+  </g><text x="110" y="262" text-anchor="middle" font-size="22" font-weight="700">L</text><text x="110" y="288" text-anchor="middle" font-size="15" fill="#666">Watchful beam</text></g>
+
+  <!-- M: Tower on the horizon (E+B) -->
+  <g transform="translate(615,100)"><g clip-path="url(#sq)">
+    <rect width="220" height="220" fill="url(#dusk)"/>
+    <path d="M110 88 L0 60 L0 84 Z M110 88 L220 60 L220 84 Z" fill="#FFD27A" opacity="0.45"/>
+    <path d="M102 92 H118 L124 146 H96 Z" fill="#F4F2EC"/>
+    <rect x="103" y="80" width="14" height="12" rx="2" fill="#FFD27A"/>
+    <rect x="0" y="145" width="220" height="3" fill="#FFD27A" opacity="0.55"/>
+  </g><text x="110" y="262" text-anchor="middle" font-size="22" font-weight="700">M</text><text x="110" y="288" text-anchor="middle" font-size="15" fill="#666">Dusk tower</text></g>
+
+  <!-- N: Signal tower (I+B) -->
+  <g transform="translate(895,100)"><g clip-path="url(#sq)">
+    <rect width="220" height="220" fill="#0F3B44"/>
+    <g fill="none" stroke="#EAF6F4" stroke-linecap="round" stroke-width="7"><path d="M84 52 A34 34 0 0 0 84 96"/><path d="M136 52 A34 34 0 0 1 136 96"/><path d="M66 36 A58 58 0 0 0 66 112" opacity="0.55"/><path d="M154 36 A58 58 0 0 1 154 112" opacity="0.55"/></g>
+    <circle cx="110" cy="74" r="11" fill="#FFC861"/>
+    <path d="M100 96 H120 L128 176 H92 Z" fill="#EAF6F4"/>
+    <rect x="70" y="176" width="80" height="8" rx="4" fill="#EAF6F4" opacity="0.6"/>
+  </g><text x="110" y="262" text-anchor="middle" font-size="22" font-weight="700">N</text><text x="110" y="288" text-anchor="middle" font-size="15" fill="#666">Signal tower</text></g>
+
+  <!-- O: Lighthouse with an eye lamp (J+F) -->
+  <g transform="translate(1175,100)"><g clip-path="url(#sq)">
+    <rect width="220" height="220" fill="#F4F3EF"/>
+    <path d="M68 70 Q110 34 152 70 Q110 106 68 70 Z" fill="#101625"/>
+    <circle cx="110" cy="70" r="13" fill="#FFC861"/>
+    <path d="M96 100 H124 L132 180 H88 Z" fill="#101625"/>
+    <rect x="60" y="180" width="100" height="8" rx="4" fill="#101625"/>
+  </g><text x="110" y="262" text-anchor="middle" font-size="22" font-weight="700">O</text><text x="110" y="288" text-anchor="middle" font-size="15" fill="#666">Keeper tower</text></g>
+
+  <!-- P: Paper horizon beam (A+E+F) -->
+  <g transform="translate(55,430)"><g clip-path="url(#sq)">
+    <rect width="220" height="220" fill="#F5F1E6"/>
+    <path d="M60 128 L220 80 L220 140 Z" fill="url(#beamInk)"/>
+    <circle cx="60" cy="128" r="14" fill="#E9A93A"/>
+    <rect x="0" y="150" width="220" height="5" fill="#1E1D1A"/>
+    <rect x="30" y="170" width="70" height="4" rx="2" fill="#1E1D1A" opacity="0.4"/><rect x="120" y="184" width="60" height="4" rx="2" fill="#1E1D1A" opacity="0.25"/>
+  </g><text x="110" y="262" text-anchor="middle" font-size="22" font-weight="700">P</text><text x="110" y="288" text-anchor="middle" font-size="15" fill="#666">Paper horizon</text></g>
+
+  <!-- Q: Night tower with glow (B+I) -->
+  <g transform="translate(335,430)"><g clip-path="url(#sq)">
+    <rect width="220" height="220" fill="url(#night)"/>
+    <circle cx="110" cy="72" r="46" fill="url(#glow)" opacity="0.6"/>
+    <rect x="100" y="62" width="20" height="18" rx="4" fill="#FFC861"/>
+    <path d="M96 82 H124 L134 180 H86 Z" fill="#F4F2EC"/>
+    <rect x="66" y="180" width="88" height="8" rx="4" fill="#2C3A58"/>
+  </g><text x="110" y="262" text-anchor="middle" font-size="22" font-weight="700">Q</text><text x="110" y="288" text-anchor="middle" font-size="15" fill="#666">Glow tower</text></g>
+
+  <!-- R: Paper signal (I+F) -->
+  <g transform="translate(615,430)"><g clip-path="url(#sq)">
+    <rect width="220" height="220" fill="#F5F1E6"/>
+    <g fill="none" stroke="#1E1D1A" stroke-linecap="round" stroke-width="9"><path d="M82 82 A40 40 0 0 0 82 138"/><path d="M138 82 A40 40 0 0 1 138 138"/><path d="M62 62 A68 68 0 0 0 62 158" opacity="0.45"/><path d="M158 62 A68 68 0 0 1 158 158" opacity="0.45"/></g>
+    <circle cx="110" cy="110" r="15" fill="#E2453C"/>
+  </g><text x="110" y="262" text-anchor="middle" font-size="22" font-weight="700">R</text><text x="110" y="288" text-anchor="middle" font-size="15" fill="#666">Paper signal</text></g>
+
+  <!-- S: Horizon eye (J+E) -->
+  <g transform="translate(895,430)"><g clip-path="url(#sq)">
+    <rect width="220" height="220" fill="#F4F3EF"/>
+    <clipPath id="eye"><path d="M24 110 Q110 30 196 110 Q110 190 24 110 Z"/></clipPath>
+    <g clip-path="url(#eye)"><rect width="220" height="220" fill="url(#dusk)"/><circle cx="110" cy="116" r="18" fill="#FFD27A"/></g>
+  </g><text x="110" y="262" text-anchor="middle" font-size="22" font-weight="700">S</text><text x="110" y="288" text-anchor="middle" font-size="15" fill="#666">Horizon eye</text></g>
+
+  <!-- T: Line tower (B+A, monoline) -->
+  <g transform="translate(1175,430)"><g clip-path="url(#sq)">
+    <rect width="220" height="220" fill="#0D1424"/>
+    <path d="M118 72 L220 44 L220 104 Z" fill="url(#beamR)" opacity="0.8"/>
+    <g fill="none" stroke="#FFC861" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="96" y="58" width="22" height="20" rx="3"/><path d="M92 80 H122 L130 176 H84 Z"/><path d="M60 176 H154"/><path d="M89 120 H125"/>
+    </g>
+  </g><text x="110" y="262" text-anchor="middle" font-size="22" font-weight="700">T</text><text x="110" y="288" text-anchor="middle" font-size="15" fill="#666">Line tower</text></g>
+</svg>

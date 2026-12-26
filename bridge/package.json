@@ -1,0 +1,22 @@
+{
+  "name": "instinct-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "wrangler d1 migrations apply DB --local -c wrangler.toml && wrangler dev -c wrangler.toml",
+    "deploy": "wrangler d1 migrations apply DB --remote -c wrangler.toml && wrangler deploy -c wrangler.toml",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "secrets:dev": "node scripts/secrets.mjs dev",
+    "secrets:prod": "node scripts/secrets.mjs prod",
+    "pair": "node scripts/pair.mjs",
+    "demo": "node scripts/demo.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261015.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.151.0"
+  }
+}

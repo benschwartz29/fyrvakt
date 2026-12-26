@@ -1,0 +1,41 @@
+name = "fyrvakt-bridge"
+main = "src/index.ts"
+compatibility_date = "2026-09-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# The Home Screen web app (public/) is served from the same address as the API.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+# Run the Worker first so the HTTPS-only rule also covers the app files.
+run_worker_first = true
+
+# Every minute: deadline reminders. Daily: prune old updates, expired pairing codes, replay-guard entries.
+[triggers]
+crons = ["* * * * *", "17 9 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fyrvakt-bridge"
+database_id = "<filled in by npm run setup>"
+migrations_dir = "migrations"
+
+[vars]
+# Used when the agent doesn't say which day a briefing belongs to.
+TIMEZONE = "America/Chicago"
+# "full" puts the update text in the push notification; "minimal" sends only
+# "New update from Instinct" so the content never passes through Apple's servers.
+PUSH_PREVIEWS = "full"
+# "sandbox" for Xcode development builds, "production" for TestFlight/App Store.
+APNS_ENV = "sandbox"
+APNS_BUNDLE_ID = "com.example.instinct"
+
+# Secrets (set with `npm run secrets:prod`, never put them here):
+#   AGENT_API_KEY         bearer key the Instinct agent sends on every request
+#   ADMIN_SECRET          used only to create pairing codes / revoke devices
+#   WEBHOOK_SECRET        signs events sent back to the agent
+#   AGENT_SIGNING_SECRET  optional: if set, agent requests must also be HMAC-signed
+#   WEBHOOK_URL           optional: where to POST events (your agent's webhook URL)
+#   VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY  free Web Push notifications (generated for you)
+#   APNS_KEY_P8, APNS_KEY_ID, APNS_TEAM_ID  optional: only for the native app (paid Apple account)

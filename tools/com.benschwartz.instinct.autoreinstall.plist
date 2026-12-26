@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Runs tools/auto-reinstall.sh at login and every 4 hours, so the free-account
+  iPhone and Apple Watch apps renew before they expire. Template: the installer
+  (tools/install-auto-reinstall.sh) fills in the script path and home folder.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.benschwartz.instinct.autoreinstall</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/zsh</string>
+		<string>__SCRIPT__</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>14400</integer>
+	<key>StandardOutPath</key>
+	<string>__HOME__/Library/Logs/InstinctAutoReinstall.log</string>
+	<key>StandardErrorPath</key>
+	<string>__HOME__/Library/Logs/InstinctAutoReinstall.log</string>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>LowPriorityIO</key>
+	<true/>
+	<key>Nice</key>
+	<integer>10</integer>
+	<key>LimitLoadToSessionType</key>
+	<string>Aqua</string>
+</dict>
+</plist>

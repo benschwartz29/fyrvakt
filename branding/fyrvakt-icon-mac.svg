@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><clipPath id="mac"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath></defs>
+<g clip-path="url(#mac)"><svg x="100" y="100" width="824" height="824" viewBox="0 0 220 220"><defs>
+    <linearGradient id="tealDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F4450"/><stop offset="1" stop-color="#061D24"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFD27A" stop-opacity="0.85"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="220" height="220" fill="url(#tealDeep)"/>
+  <circle cx="110" cy="72" r="40" fill="url(#glow)" opacity="0.55"/>
+  <g fill="none" stroke="#EAF6F4" stroke-linecap="round" stroke-width="5"><path d="M84 50 A32 32 0 0 0 84 94"/><path d="M136 50 A32 32 0 0 1 136 94"/><path d="M64 32 A58 58 0 0 0 64 112" opacity="0.45"/><path d="M156 32 A58 58 0 0 1 156 112" opacity="0.45"/></g>
+  <rect x="101" y="63" width="18" height="16" rx="3" fill="#FFC861"/>
+  <path d="M97 82 H123 L132 176 H88 Z" fill="#F4F2EC"/>
+  <rect x="60" y="176" width="100" height="8" rx="4" fill="#EAF6F4" opacity="0.5"/>
+</svg></g></svg>
