@@ -11,132 +11,7 @@
 <meta name="theme-color" content="#05141a">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<style>
-  :root {
-    --night: #05141a; --deep: #0a2129; --card: #0d2a33; --rule: #1d3c46;
-    --teal: #1a8c9c; --teal-hi: #3fb7c5; --amber: #ffc45a;
-    --ink: #eef5f6; --muted: #92aab1; --paper: #f2f6f7; --paper-ink: #0c1d23;
-    --radius: 22px;
-    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: var(--font); background: var(--night); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; }
-  img { display: block; max-width: 100%; }
-  a { color: inherit; }
-  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
-
-  /* Nav */
-  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(5, 20, 26, .72); border-bottom: 1px solid rgba(255,255,255,.05); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 18px; letter-spacing: -.01em; text-decoration: none; }
-  .brand img { width: 30px; height: 30px; border-radius: 7px; }
-  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--muted); }
-  nav ul a { text-decoration: none; transition: color .2s; }
-  nav ul a:hover { color: var(--ink); }
-
-  /* Hero */
-  .hero { position: relative; overflow: hidden; padding: 96px 0 0; text-align: center; }
-  .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 760px; pointer-events: none;
-    background: radial-gradient(closest-side, rgba(255,196,90,.16), transparent 70%) 50% 18% / 520px 360px no-repeat,
-                radial-gradient(closest-side, rgba(26,140,156,.28), transparent 72%) 50% 40% / 1100px 700px no-repeat; }
-  .hero > .wrap { position: relative; }
-  .hero-icon { width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 28px; filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)); }
-  .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-hi); margin-bottom: 18px; }
-  h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; margin: 0 auto 22px; max-width: 13ch; }
-  h1 em { font-style: normal; color: var(--amber); }
-  .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 40ch; margin: 0 auto 36px; }
-  .cta { display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; transition: transform .2s, background .2s; }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-primary { background: var(--teal); color: #fff; }
-  .btn-primary:hover { background: #20a0b1; }
-  .btn-ghost { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
-  .platforms { margin-top: 18px; font-size: 14px; color: var(--muted); }
-
-  .hero-phones { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: 28px; margin-top: 64px; height: 560px; overflow: hidden;
-    -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
-  .hero-phones .phone:nth-child(1), .hero-phones .phone:nth-child(3) { width: 250px; margin-top: 70px; opacity: .9; }
-  .hero-phones .phone:nth-child(2) { width: 300px; z-index: 1; }
-
-  /* Phone frame */
-  .phone { flex: none; border-radius: 46px; padding: 10px; background: linear-gradient(160deg, #233c44, #0b1c22 60%); box-shadow: 0 40px 80px -20px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.08); }
-  .phone img { border-radius: 37px; width: 100%; aspect-ratio: 1206 / 2622; object-fit: cover; object-position: top; }
-
-  /* Sections */
-  section { padding: 120px 0; }
-  .divider { border-top: 1px solid var(--rule); }
-  .section-head { text-align: center; max-width: 640px; margin: 0 auto 72px; }
-  h2 { font-size: clamp(32px, 4.4vw, 48px); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 16px; font-weight: 700; }
-  .section-head p { color: var(--muted); font-size: 18px; margin: 0; }
-
-  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-  .feature + .feature { margin-top: 140px; }
-  .feature.flip .feature-media { order: -1; }
-  .feature-media { display: flex; justify-content: center; gap: 20px; }
-  .feature-media .phone { width: 280px; }
-  .feature-media .phone.small { width: 240px; margin-top: 60px; }
-  .feature h3 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.1; letter-spacing: -.025em; margin: 0 0 18px; }
-  .feature p { color: var(--muted); font-size: 18px; margin: 0 0 22px; }
-  .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal-hi); margin-bottom: 14px; }
-  .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px var(--amber); }
-  .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  .points li { position: relative; padding-left: 28px; color: var(--ink); }
-  .points li::before { content: ""; position: absolute; left: 0; top: .55em; width: 14px; height: 2px; background: var(--teal-hi); border-radius: 2px; }
-
-  /* Everywhere */
-  .everywhere { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .code-card { background: #050d10; border: 1px solid var(--rule); border-radius: var(--radius); padding: 22px 24px 26px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); max-width: 520px; margin: 0 auto; }
-  .code-dots { display: flex; gap: 7px; margin-bottom: 18px; }
-  .code-dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--rule); }
-  .code-card pre { margin: 0; font: 14px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; color: #d8eef1; white-space: pre-wrap; word-break: break-all; }
-  .code-card .c { color: var(--teal-hi); }
-  .tile { background: var(--deep); border: 1px solid var(--rule); border-radius: var(--radius); padding: 28px; }
-  .tile h4 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.01em; }
-  .tile p { margin: 0; color: var(--muted); font-size: 15px; }
-  .tile .glyph { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(26,140,156,.18); color: var(--teal-hi); margin-bottom: 18px; }
-  .tile .glyph svg { width: 22px; height: 22px; }
-
-  /* Trust */
-  .trust { background: var(--paper); color: var(--paper-ink); border-radius: 36px; padding: 80px 64px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
-  .trust h2 { color: var(--paper-ink); }
-  .trust > div > p { color: #4c6168; font-size: 18px; margin: 0; }
-  .trust ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
-  .trust li { display: grid; grid-template-columns: 28px 1fr; gap: 14px; }
-  .trust li b { display: block; font-size: 17px; margin-bottom: 2px; }
-  .trust li span { color: #4c6168; font-size: 15px; }
-  .check { width: 28px; height: 28px; border-radius: 50%; background: var(--teal); display: grid; place-items: center; }
-  .check svg { width: 14px; height: 14px; }
-
-  /* Closing */
-  .closing { text-align: center; padding: 140px 0 120px; position: relative; overflow: hidden; }
-  .closing::before { content: ""; position: absolute; left: 50%; top: 40px; width: 900px; height: 500px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255,196,90,.12), transparent 70%); pointer-events: none; }
-  .closing img { width: 84px; height: 84px; border-radius: 19px; margin: 0 auto 28px; position: relative; }
-  .closing h2 { position: relative; }
-  .closing p { color: var(--muted); font-size: 18px; margin: 0 0 32px; position: relative; }
-
-  footer { border-top: 1px solid var(--rule); padding: 32px 0; color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-  @media (max-width: 900px) {
-    nav ul { display: none; }
-    .hero-phones { height: 480px; gap: 14px; }
-    .hero-phones .phone:nth-child(1), .hero-phones .phone:nth-child(3) { display: none; }
-    .hero-phones .phone:nth-child(2) { width: 260px; }
-    .feature { grid-template-columns: 1fr; gap: 48px; text-align: left; }
-    .feature.flip .feature-media { order: 0; }
-    .feature-media .phone { width: 240px; }
-    .feature-media .phone.small { width: 200px; }
-    .everywhere { grid-template-columns: 1fr 1fr; }
-    .trust { grid-template-columns: 1fr; padding: 56px 28px; gap: 40px; }
-    section { padding: 88px 0; }
-  }
-  @media (max-width: 560px) {
-    .everywhere { grid-template-columns: 1fr; }
-    .feature-media .phone.small { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
-</style>
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -149,6 +24,7 @@
       <li><a href="#agents">Agents</a></li>
       <li><a href="#everywhere">Everywhere</a></li>
       <li><a href="#trust">Privacy</a></li>
+      <li><a href="#get">Get it</a></li>
     </ul>
   </div>
 </nav>
@@ -160,10 +36,10 @@
     <h1>Your agent keeps <em>watch</em> over your day.</h1>
     <p class="lede">Fyrvakt brings your schedule, deadlines and errands into one calm place, kept up to date by the agent that already runs your life.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="#today">See how it works</a>
-      <a class="btn btn-ghost" href="#makerspace">Meet Makerspace</a>
+      <a class="btn btn-primary" href="#get">Get Fyrvakt</a>
+      <a class="btn btn-ghost" href="#today">See how it works</a>
     </div>
-    <p class="platforms">Coming to iPhone, Apple Watch and Mac</p>
+    <p class="platforms">Free and open source · Mac, web, iPhone and Apple Watch</p>
     <div class="hero-phones" aria-hidden="true">
       <div class="phone"><img src="img/deadlines.jpg" alt=""></div>
       <div class="phone"><img src="img/today-dark.jpg" alt=""></div>
@@ -347,6 +223,62 @@
   </div>
 </section>
 
+<section id="get" class="divider">
+  <div class="wrap">
+    <span class="eyebrow">Get Fyrvakt</span>
+    <h2>Free, open source, and yours.</h2>
+    <p class="lede">Fyrvakt runs on a bridge you own, on Cloudflare's free plan. Your agent can set the whole thing up for you.</p>
+    <div class="get-steps">
+      <div class="get-card">
+        <span class="step-no">1</span>
+        <h3>Let your agent set it up</h3>
+        <p>Paste this into Claude Code, Codex or any coding agent that can run commands on your computer. You only sign in to Cloudflare when a browser window opens.</p>
+        <div class="prompt-box"><pre id="setup-prompt">Set up my own Fyrvakt bridge on Cloudflare&#x27;s free plan.
+
+1. If the folder &quot;fyrvakt&quot; doesn&#x27;t exist here, run:
+   git clone https://github.com/benschwartz29/fyrvakt.git
+2. cd fyrvakt/bridge, check that Node.js 20 or later is installed (tell me how to install it if not), then run: npm install
+3. Run: npx wrangler whoami
+   If I&#x27;m not signed in, run &quot;npx wrangler login&quot; and wait while I sign in in the browser window it opens.
+4. Run: npm run setup -- --dry-run --name=fyrvakt-bridge --tz=&lt;my time zone, e.g. America/Chicago&gt;
+   Show me the steps it lists, then run the same command without --dry-run.
+5. When it finishes, tell me my bridge address and the next steps it printed.
+6. Run: BRIDGE_URL=&lt;my bridge address&gt; npm run pair
+   Give me the pairing code. I&#x27;ll enter it in the Fyrvakt app after tapping &quot;Using your own bridge?&quot; on the pairing screen.
+7. If you can add MCP servers (for example Claude Code), tell me to open Agents → Connect another agent in the app once I&#x27;m paired, so I can make a key for you. Don&#x27;t make one yourself.
+
+Rules:
+- Never print, paste or show the contents of bridge/prod-secrets.txt or any key. Tell me the file name instead.
+- Don&#x27;t run &quot;npm run secrets:prod -- --force&quot;. It replaces every key and disconnects everything.
+- If a step fails, show me the error and stop. Don&#x27;t delete Cloudflare databases or Workers.</pre></div>
+        <div class="copy-row">
+          <button class="btn btn-primary" id="copy-prompt" type="button">Copy the prompt</button>
+          <span class="small-note" id="copy-status" aria-live="polite"></span>
+        </div>
+        <details class="manual">
+          <summary>Rather do it yourself?</summary>
+          <p>You need Node.js 20 or later and a free Cloudflare account.</p>
+<pre>git clone https://github.com/benschwartz29/fyrvakt.git
+cd fyrvakt/bridge
+npm install
+npm run setup</pre>
+        </details>
+      </div>
+      <div class="get-card">
+        <span class="step-no">2</span>
+        <h3>Get the app</h3>
+        <p>Then tap “Using your own bridge?” when you pair and enter your bridge address.</p>
+        <ul class="downloads">
+          <li><b>Mac</b><a href="https://github.com/benschwartz29/fyrvakt/releases/latest/download/Fyrvakt-mac.zip">Download Fyrvakt for Mac</a><span>Unzip and drag to Applications. It isn’t notarized yet, so the first time, open System Settings → Privacy &amp; Security and click Open Anyway.</span></li>
+          <li><b>Any phone, on the web</b><span>Open your bridge address in Safari or Chrome and add it to your Home Screen. Push notifications included.</span></li>
+          <li><b>iPhone and Apple Watch</b><span>Build from source in Xcode with a free Apple account. Steps are in the <a href="https://github.com/benschwartz29/fyrvakt#2-get-the-app">README</a>.</span></li>
+        </ul>
+        <p class="small-note">Source code and setup guide: <a href="https://github.com/benschwartz29/fyrvakt">github.com/benschwartz29/fyrvakt</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="trust">
   <div class="wrap">
     <div class="trust">
@@ -368,8 +300,8 @@
   <div class="wrap">
     <img src="img/icon.png" alt="">
     <h2>Keep watch with Fyrvakt.</h2>
-    <p>Coming to iPhone, Apple Watch and Mac.</p>
-    <a class="btn btn-primary" href="#top">Back to top</a>
+    <p>Free and open source. Your agent can set it up in minutes.</p>
+    <a class="btn btn-primary" href="#get">Get Fyrvakt</a>
   </div>
 </section>
 
@@ -380,5 +312,6 @@
   </div>
 </footer>
 
+<script src="copy.js?v=2"></script>
 </body>
 </html>
