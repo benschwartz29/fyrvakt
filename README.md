@@ -92,3 +92,7 @@ Each agent gets its own key, and you can disconnect it at any time. Agents can a
 ## Security
 
 Agent keys are 256-bit and compared in constant time. Device keys are stored hashed. Pairing codes are single-use and expire in 10 minutes. Webhooks are signed. Agent text is always shown as text, never run. Makerspace pages run sealed off, with no network access. See `docs/developer-notes.md` for the full security model.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
