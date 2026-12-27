@@ -251,9 +251,10 @@ route('DELETE', '/admin/devices/:id', 'admin', async ({ env, params }) => {
 
 // ---- Agent API (Instinct) ---------------------------------------------------
 
-route('GET', '/agent/context', 'agent', async ({ env }) => {
+route('GET', '/agent/context', 'agent', async ({ env, agentId }) => {
   const date = todayIn(env.TIMEZONE);
-  await Promise.all([noteAgentRead(env), markActionsSeen(env)]);
+  // Only your personal agent counts as "checked in" and "saw your request".
+  if (!agentId) await Promise.all([noteAgentRead(env), markActionsSeen(env)]);
   const [today, todos, updates, actions, notes, status, quiet, live] = await Promise.all([
     getDay(env, date),
     listTodos(env, true),
@@ -371,10 +372,11 @@ route('PUT', '/agent/week', 'agent', async ({ env, body }) => {
   return json({ days: await putDays(env, days) });
 });
 
-route('GET', '/agent/actions', 'agent', async ({ env, url }) => {
+route('GET', '/agent/actions', 'agent', async ({ env, url, agentId }) => {
   const status = url.searchParams.get('status') ?? 'open';
   const filter = oneOf(status, 'status', ['open', 'all', ...ACTION_STATUSES] as const, 'open');
-  await Promise.all([noteAgentRead(env), markActionsSeen(env)]);
+  // Only your personal agent counts as "checked in" and "saw your request".
+  if (!agentId) await Promise.all([noteAgentRead(env), markActionsSeen(env)]);
   return json({ actions: await withHistory(env, await listActions(env, filter)) });
 });
 
@@ -1079,12 +1081,13 @@ async function phoneLastSync(env: Env): Promise<string | null> {
   return row?.t ? new Date(row.t).toISOString() : null;
 }
 
-route('GET', '/agent/changes', 'agent', async ({ env, url }) => {
-  await noteAgentRead(env);
+route('GET', '/agent/changes', 'agent', async ({ env, url, agentId }) => {
+  // Only your personal agent counts as "checked in"; other agents reading the feed don't.
+  if (!agentId) await noteAgentRead(env);
   const limit = Math.min(Math.max(Number(url.searchParams.get('limit') ?? 100) || 100, 1), 500);
   return json({ ...(await listChanges(env, url.searchParams.get('after'), limit)), status: await deliveryStatus(env) });
 });
-route('POST', '/agent/changes/ack', 'agent', async ({ env, body }) => json({ status: await ackChanges(env, body.cursor) }));
+route('POST', '/agent/changes/ack', 'agent', async ({ env, body, agentId }) => json({ status: await ackChanges(env, body.cursor, agentId ?? null) }));
 
 /** The phone's view: what's still queued for the agent, when it last checked in, and recent requests with their history. */
 route('GET', '/v1/delivery', 'device', async ({ env }) => {

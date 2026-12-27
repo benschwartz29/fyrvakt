@@ -2395,3 +2395,27 @@ test('every agent route is in /openapi.json (so agents and MCP can find it)', as
   assert.deepEqual(missing, [], `undocumented agent routes: ${missing.join(', ')}`);
   for (const ms of Object.values(spec.paths)) for (const op of Object.values(ms)) assert.ok(op.operationId, 'every operation has an operationId');
 });
+
+test('a connected agent reading or acking the feed never marks your requests as seen by your agent', async () => {
+  const { token } = await pairDevice();
+  const key = (await call('POST', '/v1/agents', token, { name: 'Hub', category: 'coding' })).json.key;
+  const other = async (method, path, body) => {
+    const res = await fetch(BASE + path, { method, headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    return { status: res.status, json: await res.json().catch(() => null) };
+  };
+  await call('POST', '/v1/todos', token, { title: 'Something new for the agent' });
+  const before = (await call('GET', '/v1/delivery', token)).json;
+  const feed = await other('GET', '/agent/changes');
+  assert.equal(feed.status, 200);
+  await other('GET', '/agent/context');
+  const ack = await other('POST', '/agent/changes/ack', { cursor: feed.json.next_cursor });
+  assert.equal(ack.status, 200);
+  const after = (await call('GET', '/v1/delivery', token)).json;
+  assert.ok(before.queued > 0);
+  assert.equal(after.queued, before.queued, 'still queued for your personal agent');
+  assert.equal(after.status?.acknowledged_cursor ?? after.acknowledged_cursor, before.status?.acknowledged_cursor ?? before.acknowledged_cursor, 'another agent\'s ack leaves the queue alone');
+  assert.equal(JSON.stringify(after.status?.agent_last_checked_at ?? after.agent_last_checked_at), JSON.stringify(before.status?.agent_last_checked_at ?? before.agent_last_checked_at), 'and does not count as your agent checking in');
+  // Your personal agent still clears it.
+  const mine = await agent('POST', '/agent/changes/ack', { cursor: feed.json.next_cursor });
+  assert.equal(mine.json.status.acknowledged_cursor, feed.json.next_cursor);
+});

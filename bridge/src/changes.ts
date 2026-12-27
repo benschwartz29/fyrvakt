@@ -79,12 +79,21 @@ export async function listChanges(env: Env, after: string | null, limit = 100) {
 }
 
 /** The agent confirms it has handled everything up to `cursor`. Until then the phone shows those as queued. */
-export async function ackChanges(env: Env, cursor: unknown) {
+export async function ackChanges(env: Env, cursor: unknown, agentId: string | null = null) {
   if (typeof cursor !== 'string' && typeof cursor !== 'number') throw new HttpError(400, 'cursor is required');
   const seq = cursorOf(String(cursor));
   const latest = await latestSeq(env);
   if (seq > latest) throw new HttpError(400, 'cursor is ahead of the feed');
   const now = Date.now();
+  // A connected agent keeps its own place. Only your personal agent's acknowledgement counts as
+  // "picked up" on the phone, so another agent reading the feed never marks your requests as seen.
+  if (agentId) {
+    await env.DB.prepare(
+      `INSERT INTO settings (key, value) VALUES (?, ?)
+       ON CONFLICT (key) DO UPDATE SET value = excluded.value WHERE CAST(json_extract(settings.value, '$.seq') AS INTEGER) < ?`,
+    ).bind(`changes_ack:${agentId}`, JSON.stringify({ seq, at: now }), seq).run();
+    return deliveryStatus(env);
+  }
   // Never moves backwards: an old acknowledgement arriving late changes nothing.
   await env.DB.batch([
     env.DB.prepare(
